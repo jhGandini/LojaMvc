@@ -1,0 +1,44 @@
+﻿@model List<Loja.Models.ProdutoModel>
+
+<div class="containner mt-5">
+    <div class="text-center mb-5">
+        <form method="get" asp-action="Index" asp-controller="Home" class="d-flex justify-content-center">
+            <input name="pesquisar" class="form-control w-50 mx-2 border-1" />
+            <button type="submit" class="btn btn-sm btn-primary w-10"><i class="bi bi-search mx-1"></i>Pesquisar</button>
+        </form>
+
+
+    </div>
+    <div class="row row-cols-1 row-cols-mb-2 row-cols-mb-3 g-0">
+        @if(Model != null)
+        {
+            if(Model.Where(x => x.QtdEstoque > 0).Count() > 0)
+            {
+                @foreach(var produto in Model.Where(x => x.QtdEstoque > 0).ToList())
+                {
+                    <div class="card" style="width: 15rem; margin-left: 20px; margin-bottom: 20px;">
+                        <h5 class="card-title position-absolute" style="background-color:#772953; width: 100px; height:30px; color:white; border-bottom-right-radius:10px; padding-left: 10px">
+                            @produto.Categoria?.Nome
+                        </h5>
+                        @if (@produto.Foto != "")
+                        {
+                            <img src="/imagens/@produto.Foto" class="card-img-top" style="width: 225px; height: 250px;" />
+                        }
+                        else
+                        {
+                            <img src="/imagens/404.png" class="card-img-top" style="width: 225px; height: 250px;" />
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">@produto.Nome</h5>
+                            <h5 class="card-title">@produto.Marca</h5>
+                            <h5 class="card-title fw-bold">R$ @produto.Valor.ToString("F")</h5>
+
+                            <a class="btn btn-sm btn-primary w-100 fs-6" asp-action="Detalhe" asp-controller="Home" asp-route-id="@produto.Id"><i class="bi bi-newspaper mx-1"></i>Detalhes</a>
+                        </div>
+                    </div>
+                }
+            }
+        }
+    </div>   
+</div>

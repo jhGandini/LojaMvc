@@ -1,0 +1,46 @@
+﻿@model List<Loja.Models.UsuarioModel>
+
+
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Listagem de Usuarios</h2>
+        <a class="btn btn-sm btn-success" asp-action="cadastrar"><i class="bi bi-plus-circle mx-1"></i>Cadastrar novo Usuário</a>
+
+    </div>
+
+    <table class="table table-sm table-striped" id="registros">
+        <thead class="bg-secondary">
+            <tr>
+                <th>Cargo</th>
+                <th>Nome</th>
+                <th>Estado</th>
+                <th>E-mail</th>
+                <th>Data Criação</th>
+                <th>Data Alteração</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>@usuario.Cargo.ToString()</td>
+                        <td>@usuario.Nome</td>
+                        <td>@usuario.Endereco.Estado</td>
+                        <td>@usuario.Email</td>
+                        <td>@usuario.DataCadastro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@usuario.DataAlteracao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <a asp-action="Editar" asp-controller="Usuario" asp-route-id="@usuario.Id" class="btn btn-sm btn-info"><i class="bi bi-pencil mx-1"></i>Editar</a>
+                            @*<a asp-action="Remover" asp-controller="Usuario" asp-route-id="@usuario.Id" class="btn btn-sm btn-danger"><i class="bi bi-x-circle mx-1"></i>Remover</a>*@
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+

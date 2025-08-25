@@ -1,0 +1,163 @@
+﻿@model Loja.Dto.Usuario.UsuarioAddDto;
+
+<div class="container mt-5">
+    <form asp-action="Cadastrar" asp-controller="Usuario" method="post">
+        <h2>Cadastro de Produtos</h2>
+        <div class="mb-1">
+            <label class="form-label">Nome Completo</label>
+            <input class="form-control shadow-none" type="text" asp-for="Nome" />
+            <span asp-validation-for="Nome" class="text-danger"></span>
+        </div>
+
+        <div class="mb-1">
+            <label class="form-label" for="Email">E-mail</label>
+            <input class="form-control shadow-none" type="email" asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-1">
+            <label class="form-label">Cargo</label>
+            @*<select class="form-select" type="text" asp-for="CategoriaId" asp-items="@(new SelectList(ViewBag.Categorias,"Id","Nome"))"></select>*@
+            <select class="form-select" type="text" asp-for="Cargo">
+                <option value="Cliente">Cliente</option>
+                <option value="Administrador">Administrador</option>
+            </select>
+            <span asp-validation-for="Cargo" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 d-flex gap-1 w-100">
+            <div class="mb-1 col-6">
+                <label class="form-label">CEP</label>
+                <input class="form-control shadow-none" type="text" asp-for="CEP" id="in-cep" />
+                <span asp-validation-for="CEP" class="text-danger"></span>
+            </div>
+
+            <div class="mb-1 col-6">
+                <label class="form-label">Estado</label>
+                <input class="form-control shadow-none" type="text" asp-for="Estado" id="in-estado" />
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-12 d-flex gap-1 w-100">
+            <div class="mb-1 col-6">
+                <label class="form-label">Logradouro</label>
+                <input class="form-control shadow-none" type="text" asp-for="Logradouro" id="in-logradouro" />
+                <span asp-validation-for="Logradouro" class="text-danger"></span>
+            </div>
+
+            <div class="mb-1 col-6">
+                <label class="form-label">Número</label>
+                <input class="form-control shadow-none" type="text" asp-for="Numero" />
+                <span asp-validation-for="Numero" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-12 d-flex gap-1 w-100">
+            <div class="mb-1 col-6">
+                <label class="form-label">Bairro</label>
+                <input class="form-control shadow-none" type="text" asp-for="Bairro" id="in-bairro" />
+                <span asp-validation-for="Bairro" class="text-danger"></span>
+            </div>
+
+            <div class="mb-1 col-6">
+                <label class="form-label">Complemento</label>
+                <input class="form-control shadow-none" type="text" asp-for="Complemento" id="in-complemento" />
+                <span asp-validation-for="Complemento" class="text-danger"></span>
+            </div>
+        </div>
+        @*<input class="form-control shadow-none" type="number" min="1" step="any" asp-for="CEP" />*@
+
+        <div class="mb-1">
+            <label class="form-label" for="Senha">Senha</label>
+            <input class="form-control shadow-none" type="password" asp-for="Senha" />
+            <span asp-validation-for="Senha" class="text-danger"></span>
+        </div>
+
+        <div class="mb-1">
+            <label class="form-label" for="Senha">Confirmar Senha</label>
+            <input class="form-control shadow-none" type="password" asp-for="ConfirmarSenha" />
+            <span asp-validation-for="ConfirmarSenha" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex mt-3">
+            <button type="submit" class="btn btn-success w-50 mx-1">
+                <i class="bi bi-plus-circle mx-1"></i>Salvar
+            </button>
+            <a class="btn btn-info w-50" asp-action="index"><i class="bi bi-arrow-left-circle mx-1"></i>Voltar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            //$('#in-cep').on('blur', async function () {
+            //    var cep = $(this).val().replace(/\D/g, '');
+            //    var url = `https://viacep.com.br/ws/${cep}/json/`;
+            //    if (cep.length === 8) {
+            //       //await $.getJSON(url, function (data) {
+            //       //     if (!("erro" in data)) {
+            //       //         $('#in-logradouro').val(data.logradouro);
+            //       //         $('#in-bairro').val(data.bairro);
+            //       //         $('#in-estado').val(data.uf);
+            //       //         $('#in-complemento').val(data.complemento);
+            //       //     } else {
+            //       //         alert('CEP não encontrado.');
+            //       //     }
+            //        // });
+
+            //        var dados = await $.getJSON(url);                    
+            //        if (!("erro" in dados)) {
+            //            $('#in-logradouro').val(dados.logradouro);
+            //            $('#in-bairro').val(dados.bairro);
+            //            $('#in-estado').val(dados.uf);
+            //            $('#in-complemento').val(dados.complemento);
+            //        } else {
+            //            $('#in-logradouro').val('');
+            //            $('#in-bairro').val('');
+            //            $('#in-estado').val('');
+            //            $('#in-complemento').val('');
+            //            alert('CEP não encontrado.');
+            //        }                    
+            //    } else {
+            //        alert('Formato de CEP inválido.');
+            //    }
+            //});
+
+            $('#in-cep').on('focusout', async function () {
+                var cep = $(this).val().replace(/\D/g, '');
+                var url = `https://viacep.com.br/ws/${cep}/json/`;
+                if (cep.length === 8) {
+                    //await $.getJSON(url, function (data) {
+                    //     if (!("erro" in data)) {
+                    //         $('#in-logradouro').val(data.logradouro);
+                    //         $('#in-bairro').val(data.bairro);
+                    //         $('#in-estado').val(data.uf);
+                    //         $('#in-complemento').val(data.complemento);
+                    //     } else {
+                    //         alert('CEP não encontrado.');
+                    //     }
+                    // });
+
+                    var dados = await $.getJSON(url);
+                    if (!("erro" in dados)) {
+                        $('#in-logradouro').val(dados.logradouro);
+                        $('#in-bairro').val(dados.bairro);
+                        $('#in-estado').val(dados.uf);
+                        $('#in-complemento').val(dados.complemento);
+                    } else {
+                        $('#in-logradouro').val('');
+                        $('#in-bairro').val('');
+                        $('#in-estado').val('');
+                        $('#in-complemento').val('');
+                        alert('CEP não encontrado.');
+                    }
+                } else {
+                    alert('Formato de CEP inválido.');
+                }
+            });
+
+        });
+    </script>
+}
